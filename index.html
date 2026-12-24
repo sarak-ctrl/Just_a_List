@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Just a List</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet"/>
 </head>
 <body>
-
   <header>
     <h1>Just a List</h1>
     <nav class="tabs">
@@ -17,9 +16,10 @@
       <button class="tab" data-section="cartoons">Cartoons</button>
       <button class="tab" data-section="shows">Shows</button>
       <button class="tab" data-section="dramas">Dramas</button>
+      <button class="tab" data-section="games">Games</button>
+      <button class="tab" data-section="youtube">YouTube Watch</button>
     </nav>
   </header>
-
   <main>
     <section id="movies" class="section active">
       <div class="section-header">
@@ -28,7 +28,6 @@
       </div>
       <div class="grid" id="movies-grid"></div>
     </section>
-
     <section id="books" class="section">
       <div class="section-header">
         <h2>Books</h2>
@@ -36,7 +35,6 @@
       </div>
       <div class="grid" id="books-grid"></div>
     </section>
-
     <section id="cartoons" class="section">
       <div class="section-header">
         <h2>Cartoons</h2>
@@ -44,7 +42,6 @@
       </div>
       <div class="grid" id="cartoons-grid"></div>
     </section>
-
     <section id="shows" class="section">
       <div class="section-header">
         <h2>Shows</h2>
@@ -52,7 +49,6 @@
       </div>
       <div class="grid" id="shows-grid"></div>
     </section>
-
     <section id="dramas" class="section">
       <div class="section-header">
         <h2>Dramas</h2>
@@ -60,9 +56,21 @@
       </div>
       <div class="grid" id="dramas-grid"></div>
     </section>
+    <section id="games" class="section">
+      <div class="section-header">
+        <h2>Games</h2>
+        <button class="add-btn" data-section="games">+ Add Entry</button>
+      </div>
+      <div class="game-list" id="games-grid"></div>
+    </section>
+    <section id="youtube" class="section">
+      <div class="section-header">
+        <h2>YouTube Watch</h2>
+        <button class="add-btn" data-section="youtube">+ Add Entry</button>
+      </div>
+      <div class="grid video-grid" id="youtube-grid"></div>
+    </section>
   </main>
-
-  <!-- Modal -->
   <div class="modal-overlay" id="modal-overlay">
     <div class="modal">
       <button class="modal-close" id="modal-close">✕</button>
@@ -70,29 +78,31 @@
       <form id="entry-form">
         <input type="hidden" id="entry-id" />
         <input type="hidden" id="entry-section" />
-
+        <div id="link-field" style="display:none">
+          <label for="entry-link">YouTube Link <span class="required">*</span></label>
+          <input type="text" id="entry-link" placeholder="Paste video link here..." />
+        </div>
         <label for="entry-title">Title <span class="required">*</span></label>
         <input type="text" id="entry-title" placeholder="Enter title..." required />
-
         <label for="entry-label">Label / Category</label>
         <input type="text" id="entry-label" placeholder="e.g. Favorite, Wishlist, Completed..." />
-
-<label>Cover Image</label>
-<div class="image-input-tabs">
-  <button type="button" class="img-tab active" data-tab="upload">Upload File</button>
-  <button type="button" class="img-tab" data-tab="paste">Paste URL</button>
-</div>
-<div id="tab-upload">
-  <input type="file" id="entry-image" accept="image/*" />
-</div>
-<div id="tab-paste" style="display:none">
-  <input type="text" id="entry-image-url" placeholder="Paste image URL here..." />
-  <button type="button" class="btn-load-url" id="load-url-btn">Load</button>
-</div>
-<div class="img-preview-wrap" id="img-preview-wrap" style="display:none">
-  <img id="img-preview" src="" alt="Preview" />
-</div>
-
+        <div id="image-field">
+          <label>Cover Image</label>
+          <div class="image-input-tabs">
+            <button type="button" class="img-tab active" data-tab="upload">Upload File</button>
+            <button type="button" class="img-tab" data-tab="paste">Paste URL</button>
+          </div>
+          <div id="tab-upload">
+            <input type="file" id="entry-image" accept="image/*" />
+          </div>
+          <div id="tab-paste" style="display:none">
+            <input type="text" id="entry-image-url" placeholder="Paste image URL here..." />
+            <button type="button" class="btn-load-url" id="load-url-btn">Load</button>
+          </div>
+          <div class="img-preview-wrap" id="img-preview-wrap" style="display:none">
+            <img id="img-preview" src="" alt="Preview" />
+          </div>
+        </div>
         <div class="form-actions">
           <button type="submit" class="btn-primary">Save</button>
           <button type="button" class="btn-danger" id="delete-btn">Delete</button>
@@ -100,7 +110,6 @@
       </form>
     </div>
   </div>
-
   <script src="app.js"></script>
 </body>
 </html>
